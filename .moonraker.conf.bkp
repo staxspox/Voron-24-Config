@@ -29,9 +29,12 @@ cors_domains =
 enable_object_processing = True
 
 [update_manager]
-channel = dev
+channel = stable
 enable_auto_refresh = True
-refresh_interval = 0
+refresh_interval = 3600
+
+[update_manager klipper]
+channel = dev
 
 [update_manager mainsail]
 path = /home/pi/mainsail
@@ -46,15 +49,18 @@ path = ~/mainsail-config
 origin = https://github.com/mainsail-crew/mainsail-config.git
 managed_services = klipper
 
-[update_manager cartographer]
+[update_manager beacon]
 type = git_repo
-path = ~/cartographer-klipper
-channel = stable
-origin = https://github.com/Cartographer3D/cartographer-klipper.git
+channel = dev
+path = ~/beacon_klipper
+origin = https://github.com/beacon3d/beacon_klipper.git
+env = ~/klippy-env/bin/python
+requirements = requirements.txt
+install_script = install.sh
 is_system_service = False
 managed_services = klipper
 info_tags = 
-	desc=Cartographer Probe
+	desc=Beacon Surface Scanner
 
 [update_manager Katapult]
 type = git_repo
@@ -69,6 +75,13 @@ path = ~/klippain_shaketune
 virtualenv = /home/pi/klippy-env
 requirements = requirements.txt
 system_dependencies = system-dependencies.json
+primary_branch = main
+managed_services = klipper
+
+[update_manager chopper-resonance-tuner]
+type = git_repo
+path = ~/chopper-resonance-tuner/
+origin = https://github.com/MRX8024/chopper-resonance-tuner.git
 primary_branch = main
 managed_services = klipper
 
@@ -87,6 +100,35 @@ path = ~/klipper-led_effect
 origin = https://github.com/julianschill/klipper-led_effect.git
 is_system_service = False
 
+[update_manager spyglass]
+type = git_repo
+channel = beta
+path = /home/pi/spyglass
+origin = https://github.com/mryel00/spyglass.git
+primary_branch = main
+managed_services = spyglass
+
+[update_manager sonar]
+type = git_repo
+path = ~/sonar
+origin = https://github.com/mainsail-crew/sonar.git
+primary_branch = main
+managed_services = sonar
+install_script = tools/install.sh
+
+[update_manager klipper_auto_speed]
+type = git_repo
+path = ~/klipper_auto_speed
+origin = https://github.com/anonoei/klipper_auto_speed.git
+primary_branch = main
+install_script = install.sh
+managed_services = klipper
+
+[analysis]
+auto_dump_default_config = true
+enable_auto_analysis = true
+enable_estimator_updates = true
+
 [update_manager moonraker-obico]
 type = git_repo
 path = /home/pi/moonraker-obico
@@ -96,4 +138,27 @@ requirements = requirements.txt
 install_script = install.sh
 managed_services = 
 	moonraker-obico
+
+[update_manager octoeverywhere]
+type = git_repo
+channel = beta
+path = /home/pi/octoeverywhere
+origin = https://github.com/QuinnDamerell/OctoPrint-OctoEverywhere.git
+env = /home/pi/octoeverywhere-env/bin/python
+requirements = requirements.txt
+install_script = install.sh
+managed_services = 
+	octoeverywhere
+
+[announcements]
+subscriptions = 
+	octoeverywhere
+
+[update_manager fluidd]
+path = /home/pi/fluidd
+repo = fluidd-core/fluidd
+channel = stable
+type = web
+persistent_files = 
+	config.json
 
